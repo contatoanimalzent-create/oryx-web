@@ -5,9 +5,9 @@
  */
 export const COMPANY = {
   product: "ORYX Control",
-  legalName: "Animalz Group",
-  cnpj: "",
-  address: "",
+  legalName: "ANIMALZ EVENTOS LTDA",
+  cnpj: "66.743.109/0001-27",
+  address: "Setor SML ML 3, CJ 3, LT 15, Lago Norte, CEP 71540-033",
   city: "Brasília, DF",
   email: "contato@oryxcontrol.com",
   /** Versão dos Termos e da Política. O app guarda qual versão cada pessoa aceitou. */
