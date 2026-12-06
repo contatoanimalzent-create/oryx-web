@@ -1,45 +1,36 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Logo ORYX, wordmark com mascote tactical.
+ * Logo ORYX: a palavra com o corte vermelho no X.
  *
- * Tamanhos: sm (24px ícone + texto sm) / md (28px + base) / lg (40px + 2xl).
- * O ícone fica à esquerda. Em mobile podemos esconder o texto via
- * className="..." se o caller quiser só o mark.
+ * Tamanhos pela altura da arte: sm 18px / md 22px / lg 30px.
+ * `tone="claro"` usa as letras claras, para fundo escuro.
  */
+const ASPECT = 3480 / 608;
+
 export function Logo({
   className,
   size = "md",
-  iconOnly,
+  tone = "escuro",
 }: {
   className?: string;
   size?: "sm" | "md" | "lg";
-  iconOnly?: boolean;
+  tone?: "escuro" | "claro";
 }) {
-  const dims = {
-    sm: { icon: 30, text: "text-sm" },
-    md: { icon: 36, text: "text-base" },
-    lg: { icon: 48, text: "text-2xl" },
-  }[size];
+  const height = { sm: 18, md: 22, lg: 30 }[size];
+  const src =
+    tone === "claro" ? "/brand/oryx-wordmark-claro.svg" : "/brand/oryx-wordmark.svg";
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2.5 font-bold tracking-[0.22em] select-none text-[var(--color-text)]",
-        dims.text,
-        className,
-      )}
-    >
-      <Image
-        src="/brand/oryx-logo-new.png"
-        alt="ORYX"
-        width={dims.icon}
-        height={dims.icon}
-        priority
-        className="shrink-0 object-contain"
-      />
-      {!iconOnly && <span>ORYX</span>}
-    </span>
+    // SVG estático e leve: <img> direto, sem passar pelo otimizador.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt="ORYX"
+      width={Math.round(height * ASPECT)}
+      height={height}
+      decoding="async"
+      className={cn("inline-block shrink-0 select-none", className)}
+    />
   );
 }
